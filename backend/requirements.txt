@@ -1,0 +1,13 @@
+fastapi>=0.110.1
+uvicorn[standard]>=0.29.0
+python-dotenv>=1.0.1
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-openai>=0.2.0
+langchain-community>=0.3.0
+chromadb>=0.5.0
+duckduckgo-search>=4.4
+ddgs>=9.0
+tiktoken>=0.6.0
+pypdf>=4.1.0
+sentence-transformers>=3.0

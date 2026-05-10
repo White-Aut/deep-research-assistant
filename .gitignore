@@ -1,0 +1,46 @@
+
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg
+*.egg-info/
+dist/
+build/
+*.log
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 私有数据
+data/
+
+# Chroma 向量数据库
+backend/rag/chroma_db/
+
+# IDE 和编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 私有数据文件
+data/pdfs/*
+data/markdown/*
+data/txt/*
+# data/pdfs/
+# data/markdown/
+# data/txt/
+
+# Jupyter Notebook 检查点
+.ipynb_checkpoints/
+
+# 日志
+*.log

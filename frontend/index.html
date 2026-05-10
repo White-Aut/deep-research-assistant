@@ -1,0 +1,84 @@
+<!-- frontend/index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深度研究助手 | Deep Research Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧控制面板 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="prompt-symbol">❯</span> DeepResearch
+                </div>
+                <button id="themeToggle" class="theme-toggle" title="切换主题">☀️</button>
+            </div>
+            <div class="input-group">
+                <label for="topicInput">研究课题</label>
+                <textarea id="topicInput" placeholder="例如：LangGraph 多智能体架构在生产环境中的最佳实践" rows="3"></textarea>
+            </div>
+
+            <!-- 高级设置（可折叠） -->
+            <details class="advanced-settings" id="advancedSettings">
+                <summary>⚙️ 高级设置</summary>
+                <div class="settings-body">
+                    <div class="input-group">
+                        <label for="modelSelect">模型选择</label>
+                        <select id="modelSelect">
+                            <option value="deepseek-v4-flash">DeepSeek V4 Flash</option>
+                            <option value="deepseek-chat">DeepSeek Chat (V3)</option>
+                            <option value="deepseek-reasoner">DeepSeek Reasoner (R1)</option>
+                            <option value="gpt-4o">GPT-4o</option>
+                            <option value="gpt-4o-mini">GPT-4o Mini</option>
+                            <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="baseUrlInput">API 地址</label>
+                        <input id="baseUrlInput" type="text" placeholder="https://api.deepseek.com" />
+                    </div>
+                    <div class="input-group">
+                        <label for="apiKeyInput">API Key</label>
+                        <input id="apiKeyInput" type="password" placeholder="sk-..." />
+                    </div>
+                </div>
+            </details>
+
+            <button id="startBtn" class="btn-primary">
+                <span class="btn-icon">⚡</span> 开始深度研究
+            </button>
+            <button id="stopBtn" class="btn-secondary" disabled>
+                <span class="btn-icon">■</span> 停止
+            </button>
+            <div class="search-status" id="statusPanel">
+                <div class="status-item" id="globalStatus">就绪</div>
+                <ul id="statusList"></ul>
+            </div>
+            <div class="history-section">
+                <h3>历史报告</h3>
+                <ul id="historyList"></ul>
+            </div>
+        </aside>
+
+        <!-- 右侧报告预览 -->
+        <main class="report-viewer">
+            <div class="toolbar">
+                <span class="filename">report.md</span>
+                <span class="live-indicator" id="liveIndicator">● LIVE</span>
+            </div>
+            <div id="reportContent" class="markdown-body">
+                <div class="placeholder">
+                    <div class="terminal-cursor"></div>
+                    <p>等待新的研究指令...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
